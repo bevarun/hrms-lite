@@ -1,187 +1,139 @@
 # HR Resource System
 
-A modern, lightweight Human Resource Management System for employee and attendance tracking built with FastAPI and React.
+A simple web application for managing employee records and tracking attendance. Built this to handle basic HR operations like adding employees, viewing their information, and marking daily attendance.
 
-## 🚀 Features
+## Project Overview
 
-- **Employee Management**
-  - Add, view, and manage employee records
-  - Search and filter functionality
-  - Employee profile with auto-generated avatars
-  - Unique employee ID and email validation
+This is a full-stack HR management system that allows you to:
+- Manage employee records (add, view, delete)
+- Track daily attendance (mark Present/Absent)
+- Search and filter employees
+- View attendance history
 
-- **Attendance Tracking**
-  - Mark daily attendance (Present/Absent)
-  - View comprehensive attendance history
-  - Filter by date range and employee
-  - Attendance analytics and reporting
+The application uses a REST API backend with a PostgreSQL database and a React-based frontend for the user interface.
 
-- **Modern UI/UX**
-  - Clean, responsive design
-  - Intuitive navigation
-  - Real-time data updates
-  - Professional glassmorphism effects
+## Tech Stack
 
-## 🛠️ Tech Stack
+**Backend:**
+- FastAPI (Python web framework)
+- PostgreSQL (Database)
+- SQLAlchemy (ORM)
+- Pydantic (Data validation)
 
-### Backend
-- **FastAPI** - High-performance Python web framework
-- **PostgreSQL** - Robust relational database
-- **SQLAlchemy** - Powerful ORM for database operations
-- **Pydantic** - Data validation and serialization
-- **Uvicorn** - Lightning-fast ASGI server
+**Frontend:**
+- React 19
+- React Router
+- Axios (API calls)
+- CSS (Styling)
+- Vite (Build tool)
 
-### Frontend
-- **React 19** - Modern UI library with latest features
-- **React Router v7** - Declarative routing
-- **Axios** - Promise-based HTTP client
-- **Vanilla CSS** - Custom styling with modern design patterns
-- **Vite** - Next-generation frontend tooling
+## Running the Project Locally
 
-## 📋 Prerequisites
-
-- Python 3.8+
-- Node.js 16+
-- PostgreSQL 12+
-
-## 🔧 Installation
+### Prerequisites
+Make sure you have installed:
+- Python 3.8 or higher
+- Node.js 16 or higher
+- PostgreSQL
 
 ### Backend Setup
 
-1. **Navigate to backend directory**
-   ```bash
-   cd backend
-   ```
+1. Navigate to the backend folder:
+```bash
+cd backend
+```
 
-2. **Create and activate virtual environment**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Linux/Mac
-   # OR
-   .\venv\Scripts\activate  # On Windows
-   ```
+2. Create a virtual environment:
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+```
 
-3. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+3. Install dependencies:
+```bash
+pip install -r requirements.txt
+```
 
-4. **Configure environment variables**
-   
-   Create a `.env` file in the `backend` directory:
-   ```env
-   DATABASE_URL=postgresql://username:password@localhost:5432/hrms_lite
-   CORS_ORIGINS=http://localhost:5173
-   API_HOST=0.0.0.0
-   API_PORT=8000
-   ```
+4. Create a PostgreSQL database named `hrms_lite`
 
-5. **Create database**
-   ```sql
-   CREATE DATABASE hrms_lite;
-   ```
+5. Create a `.env` file in the backend folder with your database credentials:
+```
+DATABASE_URL=postgresql://username:password@localhost:5432/hrms_lite
+CORS_ORIGINS=http://localhost:5173
+```
 
-6. **Start the backend server**
-   ```bash
-   python -m uvicorn app.main:app --reload
-   ```
+6. Start the backend server:
+```bash
+python -m uvicorn app.main:app --reload
+```
 
-   The API will be available at `http://localhost:8000`
-   - Interactive API docs: `http://localhost:8000/docs`
+The API will run on http://localhost:8000. You can check the API documentation at http://localhost:8000/docs
 
 ### Frontend Setup
 
-1. **Navigate to frontend directory**
-   ```bash
-   cd frontend
-   ```
+1. Navigate to the frontend folder:
+```bash
+cd frontend
+```
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+2. Install dependencies:
+```bash
+npm install
+```
 
-3. **Start development server**
-   ```bash
-   npm run dev
-   ```
+3. Start the development server:
+```bash
+npm run dev
+```
 
-   The application will open at `http://localhost:5173`
+The application will open at http://localhost:5173
 
-## 📚 API Documentation
-
-### Employee Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/employees` | Retrieve all employees |
-| POST | `/employees` | Create new employee |
-| DELETE | `/employees/{id}` | Delete employee |
-
-### Attendance Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/attendance` | Mark attendance |
-| GET | `/attendance` | Get attendance history |
-| GET | `/attendance/{employee_id}` | Get employee-specific attendance |
-
-For detailed API documentation, visit `/docs` when the backend server is running.
-
-## 🗂️ Project Structure
+## Project Structure
 
 ```
 hr-resource-system/
 ├── backend/
 │   ├── app/
 │   │   ├── models/          # Database models
-│   │   ├── routers/         # API routes
-│   │   ├── schemas/         # Pydantic schemas
-│   │   ├── database.py      # Database configuration
-│   │   └── main.py          # Application entry point
+│   │   ├── routers/         # API endpoints
+│   │   ├── schemas/         # Request/response schemas
+│   │   ├── database.py      # DB connection
+│   │   └── main.py          # App entry point
 │   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── components/      # React components
-│   │   ├── pages/           # Page components
-│   │   ├── services/        # API services
-│   │   └── App.jsx          # Root component
-│   └── package.json
-└── README.md
+└── frontend/
+    ├── src/
+    │   ├── components/      # Reusable components
+    │   ├── pages/           # Page components
+    │   └── services/        # API integration
+    └── package.json
 ```
 
-## 🚀 Production Deployment
+## Assumptions and Limitations
 
-### Backend
+**Assumptions:**
+- Employee IDs are unique and manually entered
+- Email addresses must be unique per employee
+- Attendance can only be marked as Present or Absent (no half-days or leaves)
+- One attendance entry per employee per day (updating existing entry if marking again)
 
-1. Set production environment variables
-2. Use a production-grade ASGI server like Gunicorn with Uvicorn workers
-3. Set up proper database backups
-4. Configure CORS for your production domain
+**Limitations:**
+- No authentication/authorization system implemented yet
+- No role-based access control
+- Limited reporting features
+- No email notifications
+- Attendance can only be marked for one employee at a time
 
-### Frontend
+## API Endpoints
 
-1. Build the production bundle:
-   ```bash
-   npm run build
-   ```
+**Employees:**
+- GET `/employees` - Get all employees (with optional search)
+- POST `/employees` - Create new employee
+- DELETE `/employees/{id}` - Delete employee
 
-2. Serve the `dist` folder using Nginx or similar web server
+**Attendance:**
+- POST `/attendance` - Mark attendance
+- GET `/attendance` - Get attendance history (with filters)
+- GET `/attendance/{employee_id}` - Get specific employee attendance
 
-3. Configure reverse proxy for API requests
+## License
 
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 👨‍💻 Author
-
-Created with ❤️ by Varun
-
----
-
-**Note:** This is a lightweight HR management solution suitable for small to medium-sized organizations. For enterprise-level requirements, additional features and scalability considerations may be needed.
+MIT

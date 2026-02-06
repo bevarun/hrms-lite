@@ -1,0 +1,73 @@
+.attendance-history {
+    margin-top: var(--spacing-md);
+}
+
+.history-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.history-header h3 {
+    margin: 0;
+    font-size: var(--font-size-lg);
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--color-bg-tertiary);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-base);
+}
+
+.history-item:hover {
+    background-color: var(--color-bg-hover);
+}
+
+.history-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.history-name {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-date {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+.empty-history {
+    padding: var(--spacing-2xl);
+    text-align: center;
+    color: var(--color-text-secondary);
+}
+
+.empty-history svg {
+    margin: 0 auto var(--spacing-md);
+    color: var(--color-text-muted);
+}
+
+.empty-history p {
+    margin: 0;
+}

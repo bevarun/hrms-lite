@@ -1,0 +1,19 @@
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: 256px;
+    padding: var(--spacing-2xl);
+    background-color: var(--color-bg-primary);
+    min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        padding: var(--spacing-lg);
+    }
+}
